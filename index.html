@@ -1,251 +1,584 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portofolio digital Pujia Ilmi, mahasiswa Sistem Informasi Universitas Pamulang.">
-  <meta name="theme-color" content="#101d35">
-  <title>Pujia Ilmi — Personal Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #101d35;
-      --navy-2: #192b4a;
-      --blue: #7da7e8;
-      --blue-soft: #eaf1fa;
-      --ink: #17243a;
-      --muted: #69778d;
-      --line: #e5eaf1;
-      --paper: #fbfcfe;
-      --white: #fff;
-      --radius: 22px;
-      --shadow: 0 18px 50px rgba(16, 29, 53, .08);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; background: var(--paper); color: var(--ink);
-      font-family: "DM Sans", sans-serif; line-height: 1.65;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
-    .nav {
-      position: sticky; top: 0; z-index: 20; background: rgba(251,252,254,.88);
-      backdrop-filter: blur(16px); border-bottom: 1px solid rgba(229,234,241,.8);
-    }
-    .nav-inner { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { font-family: Manrope,sans-serif; font-weight:800; letter-spacing:-.05em; color:var(--navy); font-size:1.12rem; }
-    .brand span { color:#7197d1; }
-    .nav-links { display:flex; align-items:center; gap:26px; color:#59677d; font-size:.88rem; font-weight:600; }
-    .nav-links a:hover { color:var(--navy); }
-    .menu-btn { display:none; border:1px solid var(--line); background:white; border-radius:12px; padding:9px 12px; color:var(--navy); font:inherit; }
-    .hero { padding:96px 0 86px; overflow:hidden; }
-    .hero-grid { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:60px; }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; padding:8px 13px; border:1px solid #dce6f4; border-radius:999px; color:#49658d; background:#f2f6fc; font-size:.78rem; font-weight:700; letter-spacing:.04em; }
-    .dot { width:7px; height:7px; background:#6f9bd9; border-radius:50%; }
-    h1,h2,h3 { font-family:Manrope,sans-serif; line-height:1.13; letter-spacing:-.045em; }
-    h1 { font-size:clamp(3rem, 6vw, 5.3rem); color:var(--navy); margin:23px 0 18px; }
-    h1 span { color:#7299d3; }
-    .hero-copy { max-width:560px; color:var(--muted); font-size:1.05rem; }
-    .hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
-    .btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; padding:13px 19px; border-radius:13px; font-weight:700; font-size:.9rem; transition:.2s ease; }
-    .btn-primary { background:var(--navy); color:white; box-shadow:0 10px 22px rgba(16,29,53,.16); }
-    .btn-primary:hover { transform:translateY(-2px); background:#203858; }
-    .btn-secondary { border:1px solid #dce3ed; color:var(--navy); background:white; }
-    .btn-secondary:hover { border-color:#9db5d8; transform:translateY(-2px); }
-    .hero-art { min-height:390px; position:relative; display:grid; place-items:center; }
-    .art-orbit { width:330px; height:330px; border-radius:50%; background:linear-gradient(145deg,#eaf1fa,#dbe7f7); position:absolute; }
-    .art-card { position:relative; width:min(340px,100%); padding:30px; background:rgba(255,255,255,.88); border:1px solid rgba(255,255,255,.9); border-radius:28px; box-shadow:var(--shadow); transform:rotate(3deg); }
-    .art-top { display:flex; justify-content:space-between; color:#8190a5; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-    .art-monogram { height:160px; display:grid; place-items:center; margin:20px 0; border-radius:20px; background:linear-gradient(135deg,#152746,#2b4770); color:white; font:800 5.2rem Manrope,sans-serif; letter-spacing:-.1em; }
-    .art-lines { display:grid; gap:9px; }
-    .art-lines i { display:block; height:7px; border-radius:20px; background:#e8edf4; }
-    .art-lines i:nth-child(1) { width:82%; background:#cbd9ed; }
-    .art-lines i:nth-child(2) { width:58%; }
-    .float-note { position:absolute; right:0; bottom:34px; background:white; border:1px solid var(--line); border-radius:15px; padding:13px 16px; box-shadow:var(--shadow); color:#53647c; font-size:.8rem; font-weight:700; }
-    section { padding:82px 0; }
-    .section-head { max-width:650px; margin-bottom:34px; }
-    .kicker { color:#6c8fbe; text-transform:uppercase; letter-spacing:.15em; font-size:.72rem; font-weight:800; }
-    h2 { font-size:clamp(2rem,4vw,3.15rem); color:var(--navy); margin:12px 0; }
-    .section-head p { color:var(--muted); margin:0; }
-    .about-panel { display:grid; grid-template-columns:.75fr 1.25fr; gap:24px; }
-    .about-mark { background:var(--navy); color:white; padding:30px; border-radius:var(--radius); min-height:230px; display:flex; flex-direction:column; justify-content:space-between; }
-    .about-mark strong { font:800 3rem Manrope,sans-serif; letter-spacing:-.08em; }
-    .about-mark span { color:#c6d5eb; font-size:.85rem; }
-    .about-text { background:white; border:1px solid var(--line); border-radius:var(--radius); padding:30px; display:flex; flex-direction:column; justify-content:center; }
-    .about-text p { color:var(--muted); margin:0 0 12px; }
-    .placeholder { color:#8b96a7 !important; font-size:.88rem; font-style:italic; }
-    .interest-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .interest-card { padding:24px; background:white; border:1px solid var(--line); border-radius:19px; }
-    .icon-box { width:44px; height:44px; display:grid; place-items:center; border-radius:13px; background:var(--blue-soft); color:#496b9b; font-size:1.2rem; margin-bottom:18px; }
-    .interest-card h3 { font-size:1.12rem; margin:0 0 8px; color:var(--navy); letter-spacing:-.025em; }
-    .interest-card p { color:var(--muted); font-size:.9rem; margin:0; }
-    .projects { background:#f1f5fa; }
-    .project-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
-    .project-card { background:white; border:1px solid #e4eaf2; border-radius:20px; overflow:hidden; transition:.22s ease; }
-    .project-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); }
-    .project-visual { min-height:170px; padding:22px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-    .visual-herbal { background:linear-gradient(135deg,#e7efe7,#d3e2d5); }
-    .visual-snack { background:linear-gradient(135deg,#f8eadb,#f3d9bd); }
-    .visual-design { background:linear-gradient(135deg,#e5ebf8,#d5e1f5); }
-    .visual-label { width:120px; height:118px; border-radius:18px; background:rgba(255,255,255,.75); border:1px solid rgba(255,255,255,.9); display:grid; place-items:center; text-align:center; color:#42546b; font:800 1.05rem Manrope,sans-serif; box-shadow:0 12px 28px rgba(28,45,69,.08); transform:rotate(-4deg); }
-    .visual-label small { display:block; font:600 .6rem "DM Sans",sans-serif; letter-spacing:.13em; text-transform:uppercase; margin-top:5px; }
-    .project-body { padding:22px; }
-    .project-type { color:#7894bb; font-size:.69rem; text-transform:uppercase; letter-spacing:.13em; font-weight:800; }
-    .project-body h3 { color:var(--navy); font-size:1.22rem; margin:9px 0; }
-    .project-body p { color:var(--muted); font-size:.88rem; margin:0; }
-    .project-note { margin-top:14px; padding-top:12px; border-top:1px solid #edf0f4; color:#8792a2; font-size:.76rem; }
-    .reflection-box { background:var(--navy); color:white; border-radius:var(--radius); padding:34px; display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; }
-    .reflection-box h2 { color:white; font-size:2rem; margin:0 0 10px; }
-    .reflection-box p { color:#c7d3e4; margin:0; max-width:670px; }
-    .reflection-symbol { font:800 4rem Manrope,sans-serif; color:#789acb; }
-    .contact-panel { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:30px; border:1px solid var(--line); background:white; border-radius:var(--radius); }
-    .contact-panel h3 { margin:0 0 7px; font-size:1.4rem; color:var(--navy); }
-    .contact-panel p { margin:0; color:var(--muted); font-size:.9rem; }
-    footer { padding:28px 0; border-top:1px solid var(--line); color:#8490a1; font-size:.8rem; }
-    .footer-inner { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
-    @media (max-width:800px) {
-      .nav-links { display:none; position:absolute; top:75px; left:0; right:0; padding:18px 22px 22px; background:var(--paper); border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:16px; }
-      .nav-links.open { display:flex; }
-      .menu-btn { display:block; }
-      .hero { padding:68px 0 60px; }
-      .hero-grid { grid-template-columns:1fr; gap:25px; }
-      .hero-art { min-height:340px; }
-      .about-panel { grid-template-columns:1fr; }
-      .interest-grid,.project-grid { grid-template-columns:1fr 1fr; }
-      .reflection-box { grid-template-columns:1fr; }
-      .reflection-symbol { display:none; }
-    }
-    @media (max-width:540px) {
-      .wrap { width:min(100% - 32px,1120px); }
-      .nav-inner { min-height:68px; }
-      .nav-links { top:67px; }
-      h1 { font-size:3.15rem; }
-      section { padding:64px 0; }
-      .interest-grid,.project-grid { grid-template-columns:1fr; }
-      .art-orbit { width:275px; height:275px; }
-      .art-card { max-width:300px; padding:23px; }
-      .art-monogram { height:135px; font-size:4.4rem; }
-      .float-note { right:-2px; bottom:13px; }
-      .contact-panel { align-items:flex-start; flex-direction:column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d3a">
+<meta name="description" content="Portofolio personal Pujia Ilmi, mahasiswa Sistem Informasi Universitas Pamulang.">
+<title>Pujia Ilmi | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#101d3a;
+  --navy2:#1c3158;
+  --blue:#6c9fe8;
+  --bg:#f7f9fe;
+  --card:#fff;
+  --text:#1b2945;
+  --muted:#68758d;
+  --border:#e3eaf5;
+  --soft:#edf3ff;
+  --shadow:0 12px 35px rgba(19,43,82,.07);
+}
+
+body.dark {
+  --bg:#0b1427;
+  --card:#14223c;
+  --text:#edf3ff;
+  --muted:#aab8d0;
+  --border:#293b5b;
+  --soft:#1b2c4b;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  font-family:"DM Sans",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  transition:.3s;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,calc(100% - 40px));margin:auto}
+
+/* NAVBAR */
+header{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(16,29,58,.95);
+  backdrop-filter:blur(15px);color:white;
+}
+.navbar{
+  height:76px;display:flex;align-items:center;
+  justify-content:space-between;
+}
+.brand{font:800 21px Manrope,sans-serif}
+.brand span{color:#91b9f5}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-size:13px;color:#dce7f9;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:#91b9f5}
+.theme-toggle{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid #ffffff55;background:none;
+  color:white;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  min-height:660px;padding:145px 0 90px;color:white;
+  background:
+    radial-gradient(circle at 80% 20%,#344f7d,transparent 35%),
+    linear-gradient(125deg,#0d1933,#1a2d51 70%,#263f6c);
+  position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;width:570px;height:570px;
+  border:1px solid #ffffff19;border-radius:50%;
+  right:-150px;top:60px;
+  box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05;
+}
+.hero-content{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:55px;
+}
+.eyebrow{
+  display:inline-block;padding:7px 14px;
+  border:1px solid #ffffff55;border-radius:30px;
+  font-size:12px;letter-spacing:1px;color:#dce8ff;
+}
+.hero h1{
+  font:800 clamp(43px,6vw,70px)/1.12 Manrope,sans-serif;
+  letter-spacing:-3px;margin:22px 0 12px;
+}
+.hero h1 span{color:#94bdf8}
+.hero-role{font-size:18px;font-weight:600;color:#dce7fb}
+.hero-description{max-width:510px;margin:20px 0 30px;color:#c4d1e7}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 19px;border-radius:12px;
+  font-size:13px;font-weight:700;transition:.25s;
+}
+.btn:hover{transform:translateY(-3px)}
+.btn-primary{background:white;color:var(--navy)}
+.btn-outline{border:1px solid #ffffff66;color:white}
+
+.profile-wrapper{justify-self:center;position:relative}
+.profile-ring{
+  width:min(330px,72vw);aspect-ratio:1;border-radius:50%;
+  padding:9px;background:linear-gradient(140deg,white,#83aeea,white);
+  box-shadow:0 25px 65px #0006;
+}
+.profile-photo{
+  width:100%;height:100%;border-radius:50%;
+  object-fit:cover;object-position:center 45%;
+  border:5px solid #192b4d;
+}
+.profile-label{
+  position:absolute;right:-20px;bottom:12px;
+  background:white;color:var(--navy);
+  padding:10px 15px;border-radius:10px;
+  font-size:12px;font-weight:700;
+  box-shadow:var(--shadow);transform:rotate(-4deg);
+}
+
+/* SECTIONS */
+main{padding:75px 0}
+.section{margin-bottom:80px}
+.section-label{
+  color:#6892d1;font-size:12px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;
+}
+.section-title{
+  font:800 30px Manrope,sans-serif;
+  letter-spacing:-1px;margin:5px 0 25px;
+}
+.about-card{
+  display:grid;grid-template-columns:.75fr 1.25fr;
+  align-items:center;gap:30px;padding:32px;
+  background:linear-gradient(120deg,var(--soft),var(--card));
+  border:1px solid var(--border);
+  border-radius:22px;box-shadow:var(--shadow);
+}
+.about-symbol{
+  min-height:180px;display:grid;place-items:center;
+  border-radius:18px;background:linear-gradient(145deg,#dce9ff,#f4f7ff);
+  color:#426eaf;font:800 55px Manrope,sans-serif;
+}
+body.dark .about-symbol{background:#233858;color:#a9c9ff}
+.about-card h3{font:700 21px Manrope;margin-bottom:10px}
+.about-card p{color:var(--muted);font-size:14px}
+.education-tag{
+  display:inline-block;margin-top:16px;padding:7px 13px;
+  border-radius:30px;background:var(--card);
+  border:1px solid var(--border);font-size:12px;color:var(--muted);
+}
+
+/* CARDS */
+.grid-three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:23px;box-shadow:var(--shadow);
+  transition:.25s;
+}
+.card:hover{transform:translateY(-5px)}
+.card-icon{
+  width:45px;height:45px;border-radius:13px;
+  display:grid;place-items:center;background:var(--soft);
+  color:#5b83c0;font-size:21px;margin-bottom:16px;
+}
+.card h3{font:700 17px Manrope;margin-bottom:9px}
+.card p{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
+.tag{
+  background:var(--soft);border:1px solid var(--border);
+  color:var(--muted);padding:5px 10px;border-radius:30px;font-size:11px;
+}
+
+/* PROJECTS */
+.project-card{padding:0;overflow:hidden}
+.project-image{
+  width:100%;height:205px;object-fit:cover;
+  display:block;background:var(--soft);
+  transition:transform .4s;
+}
+.project-card:hover .project-image{transform:scale(1.035)}
+.project-content{padding:21px}
+.project-type{
+  color:#7394c7;font-size:10px;font-weight:800;
+  letter-spacing:1px;text-transform:uppercase;
+}
+.project-content h3{font:700 17px Manrope;margin:8px 0}
+.project-content p{color:var(--muted);font-size:13px}
+.project-note{margin-top:14px;font-size:11px;color:var(--muted)}
+
+/* JOURNEY */
+.journey{
+  background:var(--navy);color:white;border-radius:22px;
+  padding:35px;display:flex;justify-content:space-between;
+  align-items:center;gap:25px;
+}
+.journey h2{font:800 24px Manrope;margin-bottom:8px}
+.journey p{color:#c5d3eb;font-size:14px;max-width:680px}
+.journey-label{color:#a7c9ff;font-size:12px;white-space:nowrap}
+
+/* CONTACT */
+.contact-card{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:28px;box-shadow:var(--shadow);
+}
+.contact-card h3{font:700 19px Manrope}
+.contact-card p{color:var(--muted);font-size:13px;margin-top:5px}
+.contact-btn{background:var(--navy);color:white}
+
+/* FOOTER */
+footer{background:#0d1933;color:#b7c5dc;padding:25px 0;font-size:12px}
+.footer-content{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:800px){
+  .hero-content{grid-template-columns:1fr;text-align:center}
+  .profile-wrapper{grid-row:1}
+  .profile-ring{width:230px}
+  .hero-description{margin:20px auto 30px}
+  .hero-buttons{justify-content:center}
+  .grid-three{grid-template-columns:1fr 1fr}
+  .about-card{grid-template-columns:1fr}
+  .about-symbol{min-height:120px}
+}
+@media(max-width:560px){
+  .container{width:calc(100% - 30px)}
+  .navbar{height:68px}
+  .brand{font-size:17px}
+  .nav-links{gap:10px}
+  .nav-links a{font-size:10px}
+  .theme-toggle{width:32px;height:32px}
+  .hero{padding:115px 0 65px;min-height:auto}
+  .hero h1{font-size:46px;letter-spacing:-2px}
+  main{padding:55px 0}
+  .section{margin-bottom:60px}
+  .section-title{font-size:26px}
+  .grid-three{grid-template-columns:1fr}
+  .journey,.contact-card{flex-direction:column;align-items:flex-start}
+  .journey-label{white-space:normal}
+  .about-card{padding:22px}
+  .project-image{height:220px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
 </head>
+
 <body>
-  <header class="nav">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#home">PUJIA<span>.</span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi" aria-expanded="false">Menu</button>
-      <nav class="nav-links" id="navLinks">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#interests">Interests</a>
-        <a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#contact">Contact</a>
-      </nav>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="brand">Pujia <span>Ilmi.</span></a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema">☾</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+
+    <div class="reveal">
+      <div class="eyebrow">PERSONAL PORTFOLIO</div>
+
+      <h1>Halo, aku<br><span>Pujia Ilmi.</span></h1>
+
+      <div class="hero-role">
+        Mahasiswa Sistem Informasi · Semester 1
+      </div>
+
+      <p class="hero-description">
+        Selamat datang di ruang portofolio saya.
+        Di sini saya mendokumentasikan pengalaman,
+        minat kreatif, dan perjalanan belajar
+        yang terus berkembang.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Lihat Proyek ↗</a>
+        <a href="#about" class="btn btn-outline">Kenali Saya</a>
+      </div>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow"><span class="dot"></span> PERSONAL PORTFOLIO</div>
-          <h1>Pujia<br><span>Ilmi.</span></h1>
-          <p class="hero-copy">Mahasiswa semester 1 Program Studi Sistem Informasi di Universitas Pamulang. Portofolio ini menjadi ruang untuk mengenalkan minat kreatif dan mendokumentasikan pengalaman proyek.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">Lihat Proyek <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-secondary" href="https://github.com/PujiaIlmi" target="_blank" rel="noopener">GitHub Profile</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-label="Ilustrasi monogram Pujia Ilmi">
-          <div class="art-orbit"></div>
-          <div class="art-card">
-            <div class="art-top"><span>STUDENT PORTFOLIO</span><span>PUJIA ILMI</span></div>
-            <div class="art-monogram">PI</div>
-            <div class="art-lines"><i></i><i></i></div>
-          </div>
-          <div class="float-note">Information Systems · Semester 1</div>
-        </div>
+    <div class="profile-wrapper reveal">
+      <div class="profile-ring">
+        <img src="assets/foto-puji.jpg"
+             alt="Foto profil Pujia Ilmi"
+             class="profile-photo">
       </div>
-    </section>
+      <div class="profile-label">Dream · Learn · Create</div>
+    </div>
 
-    <section id="about">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">01 / About</div><h2>Tentang Saya</h2><p>Profil singkat dan perjalanan belajar.</p></div>
-        <div class="about-panel">
-          <div class="about-mark"><strong>PI.</strong><span>Universitas Pamulang<br>Sistem Informasi · Semester 1</span></div>
-          <div class="about-text">
-            <p class="placeholder">Bagian ini sengaja belum diisi. Profil pribadi akan ditambahkan setelah Pujia memberikan informasi dan menyetujui isi perkenalannya.</p>
-            <p class="placeholder">Tidak ada pengalaman, keahlian, atau pencapaian pribadi yang ditambahkan tanpa konfirmasi.</p>
-          </div>
-        </div>
+  </div>
+</section>
+
+<main class="container">
+
+  <!-- ABOUT -->
+  <section class="section reveal" id="about">
+    <div class="section-label">01 / Profile</div>
+    <h2 class="section-title">Tentang Saya</h2>
+
+    <div class="about-card">
+      <div class="about-symbol">PI</div>
+
+      <div>
+        <h3>Profil Singkat</h3>
+
+        <p>
+          Saya Pujia Ilmi, mahasiswa semester pertama
+          Program Studi Sistem Informasi di
+          Universitas Pamulang.
+        </p>
+
+        <p style="margin-top:12px">
+          Saat ini saya sedang menjalani proses
+          perkuliahan dan mengeksplorasi berbagai
+          hal yang menarik bagi saya, mulai dari
+          musik, penulisan lirik, hingga desain
+          sederhana menggunakan Canva.
+        </p>
+
+        <span class="education-tag">
+          Universitas Pamulang · Sistem Informasi
+        </span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="interests">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">02 / Skills & Interests</div><h2>Minat & Kemampuan</h2><p>Hal-hal yang sudah diketahui dari minat dan pengalaman Pujia.</p></div>
-        <div class="interest-grid">
-          <article class="interest-card"><div class="icon-box">♫</div><h3>Songwriting</h3><p>Minat dalam menulis lirik lagu dan mengembangkan gagasan menjadi karya musik.</p></article>
-          <article class="interest-card"><div class="icon-box">〰</div><h3>Melody & Notes</h3><p>Mengeksplorasi proses menciptakan melodi dan nada.</p></article>
-          <article class="interest-card"><div class="icon-box">✳</div><h3>Canva Design</h3><p>Menggunakan Canva untuk membuat desain sederhana, termasuk desain promosi dagangan.</p></article>
+  <!-- INTERESTS -->
+  <section class="section reveal" id="interests">
+    <div class="section-label">02 / Exploration</div>
+    <h2 class="section-title">Minat & Aktivitas</h2>
+
+    <div class="grid-three">
+
+      <article class="card">
+        <div class="card-icon">♫</div>
+        <h3>Musik & Penulisan</h3>
+        <p>
+          Ketertarikan pada musik, mendengarkan lagu,
+          menulis lirik, serta mengeksplorasi
+          melodi dan nada.
+        </p>
+        <div class="tags">
+          <span class="tag">Musik</span>
+          <span class="tag">Menulis lirik</span>
+          <span class="tag">Melodi</span>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section class="projects" id="projects">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">03 / Selected Work</div><h2>Proyek & Karya</h2><p>Tiga pengalaman proyek dan karya yang pernah dikerjakan. Ilustrasi hanya membantu membedakan kategori karena dokumentasi foto belum tersedia.</p></div>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-visual visual-herbal"><div class="visual-label">BERAS<br>KENCUR<small>Project P5</small></div></div>
-            <div class="project-body"><div class="project-type">Kewirausahaan · SMA</div><h3>Jamu Beras Kencur</h3><p>Pengalaman proyek P5 di SMA yang berkaitan dengan pembuatan dan penjualan jamu beras kencur.</p><div class="project-note">Dokumentasi foto belum tersedia.</div></div>
-          </article>
-          <article class="project-card">
-            <div class="project-visual visual-snack"><div class="visual-label">BASRENG<small>Food Project</small></div></div>
-            <div class="project-body"><div class="project-type">Tugas Bahasa Indonesia · SMA</div><h3>Penjualan Basreng</h3><p>Pengalaman tugas Bahasa Indonesia di SMA berupa kegiatan menjual makanan basreng.</p><div class="project-note">Dokumentasi foto belum tersedia.</div></div>
-          </article>
-          <article class="project-card">
-            <div class="project-visual visual-design"><div class="visual-label">DESIGN<small>Canva</small></div></div>
-            <div class="project-body"><div class="project-type">Desain Grafis · Personal</div><h3>Desain Promosi Dagangan</h3><p>Karya desain sederhana yang dibuat menggunakan Canva untuk promosi dagangan Puji. Karya ini merupakan pengalaman terpisah dari dua proyek SMA di atas.</p><div class="project-note">Dokumentasi desain belum tersedia.</div></div>
-          </article>
+      <article class="card">
+        <div class="card-icon">✎</div>
+        <h3>Desain Kreatif</h3>
+        <p>
+          Mengeksplorasi desain sederhana menggunakan
+          Canva, termasuk membuat materi promosi
+          untuk kegiatan usaha.
+        </p>
+        <div class="tags">
+          <span class="tag">Canva</span>
+          <span class="tag">Desain</span>
+          <span class="tag">Promosi</span>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section id="reflection">
-      <div class="wrap">
-        <div class="reflection-box">
-          <div><div class="kicker" style="color:#9bb8e2">04 / Reflection</div><h2>Learning in Progress.</h2><p>Bagian refleksi akan diisi berdasarkan pengalaman dan pembelajaran Pujia dari setiap proyek. Isi refleksi belum ditambahkan agar tetap sesuai dengan pengalaman sebenarnya.</p></div>
-          <div class="reflection-symbol">↗</div>
+      <article class="card">
+        <div class="card-icon">⌘</div>
+        <h3>Sistem Informasi</h3>
+        <p>
+          Menjalani proses pembelajaran di bidang
+          Sistem Informasi dan mulai mengenal
+          berbagai ruang pengembangan di dalamnya.
+        </p>
+        <div class="tags">
+          <span class="tag">Perkuliahan</span>
+          <span class="tag">Teknologi</span>
+          <span class="tag">Belajar</span>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="section-head"><div class="kicker">05 / Contact</div><h2>Let's Connect</h2><p>Untuk saat ini, GitHub menjadi tautan profil publik yang tersedia.</p></div>
-        <div class="contact-panel">
-          <div><h3>Pujia Ilmi</h3><p>Universitas Pamulang · Sistem Informasi</p></div>
-          <a class="btn btn-primary" href="https://github.com/PujiaIlmi" target="_blank" rel="noopener">Kunjungi GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section reveal" id="projects">
+    <div class="section-label">03 / Experience</div>
+    <h2 class="section-title">Proyek & Pengalaman</h2>
+
+    <div class="grid-three">
+
+      <article class="card project-card">
+        <img
+          class="project-image"
+          src="assets/jamu-beras-kencur.jpg"
+          alt="Dokumentasi proyek jamu beras kencur"
+          loading="lazy"
+        >
+
+        <div class="project-content">
+          <div class="project-type">Proyek Sekolah · P5</div>
+          <h3>Jamu Beras Kencur</h3>
+          <p>
+            Pengalaman dalam proyek P5 yang melibatkan
+            kegiatan membuat dan menjual jamu beras kencur.
+          </p>
         </div>
-      </div>
-    </section>
-  </main>
+      </article>
 
-  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Pujia Ilmi. Personal Portfolio.</span><span>Personal portfolio · Universitas Pamulang</span></div></footer>
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const navLinks = document.getElementById('navLinks');
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded', 'false');
-    }));
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+      <article class="card project-card">
+        <img
+          class="project-image"
+          src="assets/basreng.jpg"
+          alt="Dokumentasi tugas penjualan basreng"
+          loading="lazy"
+        >
+
+        <div class="project-content">
+          <div class="project-type">Tugas Sekolah · Bahasa Indonesia</div>
+          <h3>Penjualan Basreng</h3>
+          <p>
+            Pengalaman mengerjakan tugas Bahasa Indonesia
+            yang melibatkan kegiatan penjualan basreng.
+          </p>
+        </div>
+      </article>
+
+      <article class="card project-card">
+        <img
+          class="project-image"
+          src="assets/desain-promosi.jpg"
+          alt="Dokumentasi desain promosi menggunakan Canva"
+          loading="lazy"
+        >
+
+        <div class="project-content">
+          <div class="project-type">Desain Promosi</div>
+          <h3>Konten Promosi Usaha</h3>
+          <p>
+            Membuat desain sederhana menggunakan Canva
+            untuk membantu kebutuhan promosi dagangan.
+          </p>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- LEARNING JOURNEY -->
+  <section class="section reveal">
+    <div class="journey">
+      <div>
+        <h2>Learning Journey</h2>
+        <p>
+          Setiap pengalaman merupakan bagian dari proses
+          belajar. Portofolio ini akan terus diperbarui
+          seiring bertambahnya pengetahuan, pengalaman,
+          dan karya yang dapat dibagikan.
+        </p>
+      </div>
+      <div class="journey-label">LEARN · EXPLORE · GROW</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section reveal" id="contact">
+    <div class="section-label">04 / Get Connected</div>
+    <h2 class="section-title">Mari Terhubung</h2>
+
+    <div class="contact-card">
+      <div>
+        <h3>Temukan saya di GitHub</h3>
+        <p>
+          Kunjungi profil GitHub untuk melihat
+          aktivitas dan karya yang dibagikan.
+        </p>
+      </div>
+
+      <a href="https://github.com/PujiaIlmi"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn contact-btn">
+        GitHub ↗
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <span>© <span id="year"></span> Pujia Ilmi. Personal Portfolio.</span>
+    <span>Keep Learning, Keep Growing.</span>
+  </div>
+</footer>
+
+<script>
+// DARK MODE
+const themeToggle = document.getElementById("themeToggle");
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  themeToggle.textContent = isDark ? "☀" : "☾";
+
+  localStorage.setItem(
+    "portfolio-theme",
+    isDark ? "dark" : "light"
+  );
+});
+
+// LOAD SAVED THEME
+if (localStorage.getItem("portfolio-theme") === "dark") {
+  document.body.classList.add("dark");
+  themeToggle.textContent = "☀";
+}
+
+// CURRENT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// SCROLL ANIMATION
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+// ACTIVE NAVIGATION
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 130) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+  });
+});
+</script>
+
 </body>
 </html>
