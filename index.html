@@ -259,6 +259,109 @@ footer{background:#0d1933;color:#b7c5dc;padding:25px 0;font-size:12px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
+
+
+/* =========================
+   PRINT / PDF MODE
+========================= */
+
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body,
+  body.dark {
+    background: #ffffff !important;
+    color: #1b2945 !important;
+  }
+
+  header,
+  .hero-buttons {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto !important;
+    padding: 25mm 0 15mm !important;
+    background: linear-gradient(
+      125deg,
+      #0d1933,
+      #1a2d51 70%,
+      #263f6c
+    ) !important;
+    break-inside: avoid;
+  }
+
+  .hero-content {
+    grid-template-columns: 1.1fr .9fr !important;
+    gap: 8mm !important;
+  }
+
+  .hero h1 {
+    font-size: 30pt !important;
+    letter-spacing: -1px !important;
+  }
+
+  .profile-ring {
+    width: 48mm !important;
+  }
+
+  main {
+    padding: 12mm 0 !important;
+  }
+
+  .section {
+    margin-bottom: 12mm !important;
+  }
+
+  .section-title {
+    font-size: 20pt !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-card,
+  .card,
+  .journey,
+  .contact-card {
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .grid-three {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 5mm !important;
+  }
+
+  .project-image {
+    height: 38mm !important;
+  }
+
+  .project-content {
+    padding: 5mm !important;
+  }
+
+  .journey,
+  .contact-card {
+    padding: 7mm !important;
+  }
+
+  footer {
+    break-inside: avoid;
+  }
+}  
 </style>
 </head>
 
@@ -578,6 +681,20 @@ window.addEventListener("scroll", () => {
     );
   });
 });
+
+
+// Memastikan semua elemen tampil saat dicetak
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll(".reveal").forEach(element => {
+    element.classList.add("show");
+  });
+
+  document.querySelectorAll("img").forEach(img => {
+    img.loading = "eager";
+  });
+});
+
+  
 </script>
 
 </body>
